@@ -2,316 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charlotte's Fresh Organic Produce | Colorado City, AZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charlotte's Garden | Garden Consultant</title>
+<meta name="description" content="Charlotte, Garden Consultant in Colorado City, AZ. Garden visits, soil testing and heirloom produce.">
 <link rel="icon" type="image/webp" href="images/webp/logo.webp">
-<link rel="icon" type="image/webp" href="images/webp/logo.webp">
-<meta name="description" content="Organically grown produce and seeds from Charlotte's garden in Colorado City, Arizona — open Saturdays at 10AM, in season.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --cream:#F7E4B4; --cream-warm:#F0DBA0;
-  --aubergine:#75322D; --aubergine-deep:#522521;
-  --gold:#D8B942; --gold-deep:#A05008;
-  --sage:#768149; --sage-pale:#A8B387;
-  --rust:#A05008;
-  --ink:#472825; --ink-soft:#6B4A44;
-  --border:rgba(71,40,37,0.12);
-  --display:'Fraunces',Georgia,serif;
-}
+:root{--cream:#F7E4B4;--warm:#F0DBA0;--wine:#75322D;--deep:#522521;--gold:#D8B942;--ink:#472825;--soft:#6B4A44;--display:'Fraunces',Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px}
+html{scroll-behavior:smooth;overflow-x:hidden}
+html.dusk{filter:brightness(.88) saturate(1.08) hue-rotate(-6deg)}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;overflow-wrap:break-word}
 img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--aubergine-deep)}
-.eyebrow{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage);font-weight:600}
-
-/* ===== HEADER ===== */
-header{position:sticky;top:0;z-index:200;background:rgba(246,239,228,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1120px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px;color:var(--aubergine-deep);flex-shrink:0}
-.brand-text strong{display:block;font-family:var(--display);font-size:19px;color:var(--aubergine-deep);line-height:1.1}
-.brand-text span{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage);font-weight:600}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);transition:color 0.2s}
-.nav-links a:hover{color:var(--aubergine)}
-.nav-cta{background:var(--aubergine);color:var(--cream)!important;padding:10px 20px;border-radius:3px;font-size:14px}
-
-/* ===== HERO ===== */
-.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,10,0.82) 0%,rgba(20,14,10,0.35) 45%,rgba(20,14,10,0.05) 75%)}
-.hero-content{position:relative;z-index:2;padding:64px 32px 56px;max-width:1120px;margin:0 auto;width:100%}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(20,14,10,0.55);border:1px solid rgba(232,178,61,0.6);border-radius:20px;padding:6px 16px;margin-bottom:20px}
-.hero-tag span{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.hero h1{font-family:var(--display);font-size:clamp(34px,5vw,58px);color:#E8C74D;line-height:1.12;margin-bottom:18px;max-width:720px;text-shadow:0 3px 14px rgba(20,14,10,0.75),0 1px 3px rgba(20,14,10,0.9)}
-.hero p{color:#E8C74D;font-size:16px;max-width:520px;margin-bottom:30px;text-shadow:0 2px 8px rgba(20,14,10,0.7)}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:transform 0.18s,filter 0.18s}
-.btn:hover{transform:translateY(-2px)}
-.btn-gold{background:var(--gold);color:var(--aubergine-deep)}
-.btn-out{border:1.5px solid var(--gold);color:var(--gold)}
-
-/* ===== SECTION SHARED ===== */
-section{padding:88px 0}
-.section-head{max-width:640px;margin-bottom:48px}
-.section-head h2{font-size:clamp(28px,3.4vw,40px);margin-top:10px}
-
-/* ===== ABOUT ===== */
-.about{background:var(--cream-warm)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.about p{color:var(--ink-soft);margin-bottom:18px;font-size:16px}
-.about p:first-of-type{font-family:var(--display);font-size:22px;color:var(--aubergine-deep);line-height:1.5}
-.stat-row{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap}
-.stat strong{display:block;font-family:var(--display);font-size:32px;font-weight:600;color:var(--aubergine)}
-.stat span{font-size:14px;letter-spacing:0.08em;color:var(--ink-soft);text-transform:uppercase}
-
-/* ===== PRODUCTS (flip cards) ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-.flip{perspective:1200px;height:320px}
-.flip-inner{position:relative;width:100%;height:100%;transition:transform 0.55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;border-radius:10px;box-shadow:0 8px 24px rgba(43,36,32,0.14)}
-.flip:hover .flip-inner{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden}
-.flip-front{display:flex;align-items:flex-end;background:linear-gradient(135deg,var(--sage) 0%,var(--aubergine) 100%)}
-.flip-front .tag{position:relative;z-index:1;padding:20px;color:var(--gold)}
-.flip-front .tag .eyebrow{color:rgba(216,185,66,0.85)}
-.flip-front .tag h3{color:var(--gold);font-size:24px;margin-top:4px}
-.flip-back{transform:rotateY(180deg);background:var(--aubergine-deep);color:var(--cream);padding:26px;display:flex;flex-direction:column;justify-content:center}
-.flip-back h4{font-family:'Bodoni Moda',Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:10px}
-.flip-back p{font-size:13px;color:rgba(246,239,228,0.85);line-height:1.7;margin-bottom:6px}
-.flip-back .price{margin-top:auto;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold)}
-.card-note{margin-top:28px;font-size:13px;color:var(--ink-soft);font-style:italic}
-
-/* ===== VISIT ===== */
-.visit{background:var(--aubergine-deep);color:var(--cream)}
-.visit h2{color:var(--cream)}
-.visit .eyebrow{color:var(--gold)}
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.info-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(246,239,228,0.12)}
-.info-row .label{width:110px;flex-shrink:0;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold)}
-.info-row .val{color:rgba(246,239,228,0.88);font-size:15px;overflow-wrap:break-word}
-.visit-panel{background:rgba(246,239,228,0.06);border:1px solid rgba(246,239,228,0.14);border-radius:10px;padding:32px}
-.visit-panel h3{color:var(--cream);font-size:22px;margin-bottom:14px}
-.visit-panel p{color:rgba(246,239,228,0.75);font-size:14px;margin-bottom:20px}
-
-/* ===== FOOTER ===== */
-footer{padding:40px 0;text-align:center}
-footer p{font-size:13px;color:var(--ink-soft)}
-footer a{text-decoration:underline}
-
-@media(max-width:760px){
-  .about-grid,.visit-grid{grid-template-columns:1fr}
-  .nav-links{display:none}
-  .info-row{flex-direction:column;gap:4px}
-  .info-row .label{width:auto;flex-shrink:1;font-size:12px;opacity:0.8}
-}
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--deep);line-height:1.15}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+header{background:var(--cream);border-bottom:1px solid rgba(71,40,37,.15)}
+.nav{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.mark{width:52px;height:52px;border:0;background:none;padding:0;cursor:pointer}
+.nav strong{display:block;font-family:var(--display);font-size:20px;color:var(--deep);line-height:1.1}
+.nav span{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.links{margin-left:auto;display:flex;gap:22px}
+.links a{color:var(--soft);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+@media(max-width:700px){.nav{flex-wrap:wrap}.links{width:100%;margin-left:0;justify-content:space-between;gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="nav">
-    <a class="brand" href="#top">
-      <img class="brand-mark" src="images/webp/logo.webp" alt="Charlotte's Fresh Organic Produce logo" style="border-radius:50%;object-fit:cover">
-      <div class="brand-text">
-        <strong>Charlotte's Fresh</strong>
-        <span>Organic Produce</span>
-      </div>
-    </a>
-    <nav class="nav-links">
-      <a href="#story">Our Story</a>
-      <a href="#grow">What We're Growing</a>
-      <a href="#visit">Visit Us</a>
-      <a class="nav-cta" href="https://www.facebook.com/charlotte.west.3726" target="_blank" rel="noopener">Follow on Facebook</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero" id="top">
-  <img src="images/webp/hero.webp" alt="Rainbow over Charlotte's garden with sunflowers, framed by the Colorado City cliffs">
-  <div class="hero-content">
-    <div class="hero-tag"><span>Open Saturdays &middot; 10:00 AM &middot; In Season</span></div>
-    <h1>She grows things you have never heard of.</h1>
-    <p style="background:rgba(20,14,10,0.55);">Organically grown, locally adapted, and proven to survive what this climate throws at it. First come, first served, every Saturday while we're in season.</p>
-    <div class="hero-btns">
-      <a class="btn btn-gold" href="#visit">Plan Your Visit</a>
-      <a class="btn btn-out" href="https://www.facebook.com/charlotte.west.3726" target="_blank" rel="noopener">Follow on Facebook</a>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="story">
-  <div class="wrap">
-    <div class="about-grid">
-      <div>
-        <div class="eyebrow">Our Story</div>
-        <h2>Grown by someone who's been doing this her whole life.</h2>
-      </div>
-      <div>
-        <p>Charlotte grew up in Arkansas on a tomato farm. When she moved in with me, the first thing she did was build a garden, and she grew things I'd never even heard of. A luffa, for one. I didn't know those weren't sea sponges.</p>
-        <p>She studied under Ray Ballard at the now-retired Ballard's Nursery in Hurricane, Utah. His family had farmed this region for generations, and she learned the real tricks for growing organic produce in a climate that doesn't make it easy.</p>
-        <p>We moved to Hildale, fell in love with the town and the people, got married, and bought a home we painted yellow. Now we've got the property to grow to our heart's content, and we're building a greenhouse so we can do even more of it.</p>
-        <div class="stat-row">
-          <div class="stat"><strong>2018</strong><span>Growing in Colorado City</span></div>
-          <div class="stat"><strong>100%</strong><span>Organic, no shortcuts</span></div>
-          <div class="stat"><strong>Sat</strong><span>10AM, first come first served</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="grow">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">What We're Growing</div>
-      <h2>Seed stock that's already proven itself.</h2>
-    </div>
-    <div class="grid">
-
-      <div class="flip">
-        <div class="flip-inner">
-          <div class="flip-face flip-front" style="background-image:linear-gradient(0deg,rgba(20,14,10,0.55),rgba(20,14,10,0.1)),url('images/webp/PXL_20240714_205840738~2.webp');background-size:cover;background-position:center">
-            <div class="tag"><div class="eyebrow">Heirloom Tomato</div><h3>Cherokee Purple</h3></div>
-          </div>
-          <div class="flip-face flip-back">
-            <h4>Cherokee Purple</h4>
-            <p>Deep, dusky, sweet-savory heirloom, growing in the garden right now. Not yet ready to harvest, check back as the season goes on.</p>
-            <div class="price">Growing now &middot; not yet available</div>
-          </div>
-        </div>
-      </div>
-
-      
-
-      <div class="flip">
-        <div class="flip-inner">
-          <div class="flip-face flip-front" style="background-image:linear-gradient(0deg,rgba(20,14,10,0.55),rgba(20,14,10,0.1)),url('images/webp/C93C56FD-8FA6-4D84-BB5F-6F393B6C6BB6.webp');background-size:cover;background-position:center">
-            <div class="tag" style="background:rgba(20,14,10,0.55);"><div class="eyebrow">In Season</div><h3>Fresh Produce</h3></div>
-          </div>
-          <div class="flip-face flip-back">
-            <h4>Fresh Produce</h4>
-            <p>Whatever's ripe changes week to week. Come Saturday to see what's actually on the table.</p>
-            <div class="price">Priced at the stand</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip">
-        <div class="flip-inner">
-          <div class="flip-face flip-front" style="background-image:linear-gradient(0deg,rgba(20,14,10,0.55),rgba(20,14,10,0.1)),url('images/webp/PXL_20240828_014733573.webp');background-size:cover;background-position:center">
-            <div class="tag"><div class="eyebrow">From the Garden</div><h3>Saving Seed</h3></div>
-          </div>
-          <div class="flip-face flip-back">
-            <h4>Saving Seed</h4>
-            <p>Charlotte hand-selects and saves seed from the strongest plants each season, drought-tested and proven in this climate.</p>
-            <div class="price">Seed packets launching soon</div>
-          </div>
-        </div>
-      </div>
-
-<a class="flip" href="images/gallery.html" style="display:block;text-decoration:none;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(43,36,32,0.14);background:linear-gradient(135deg,var(--aubergine) 0%,var(--gold-deep) 100%)">
-        <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px">
-          <div>
-            <div class="eyebrow" style="color:rgba(216,185,66,0.85)">See It All</div>
-            <h3 style="color:var(--gold);font-size:24px;margin-top:4px;font-family:'Bodoni Moda',Georgia,serif;text-shadow: 0 1px 3px rgba(0,0,0,0.6);">Every Photo We've Got</h3>
-          </div>
-        </div>
-      </a>
-    </div>
-    <p class="card-note">Hover or tap a card to flip it.</p>
-  </div>
-</section>
-
-<section class="visit" id="visit">
-  <div class="wrap">
-    <div class="visit-grid">
-      <div>
-        <div class="eyebrow">Visit Us</div>
-        <h2>Come see what's growing.</h2>
-        <div class="info-row"><div class="label">Address</div><div class="val">340 East Johnson Ave<br>Colorado City, AZ 86021</div></div>
-        <div class="info-row"><div class="label">Hours</div><div class="val">Saturdays, 10:00 AM<br>First come, first served, in season</div></div>
-        <div class="info-row"><div class="label">Phone</div><div class="val">(435) 225-6868</div></div>
-        <div class="info-row"><div class="label">Email</div><div class="val">cg@charlottesgarden.co</div></div>
-      </div>
-      <div class="visit-panel">
-        <h3>Follow along</h3>
-        <p>Charlotte posts what's ripe, what's new, and stand updates on Facebook throughout the season. That's the fastest way to know what's fresh before you drive out.</p>
-        <a class="btn btn-gold" href="https://www.facebook.com/charlotte.west.3726" target="_blank" rel="noopener">Follow on Facebook</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>Charlotte's Fresh Organic Produce &middot; Colorado City, AZ &middot; <a href="mailto:cg@charlottesgarden.co">cg@charlottesgarden.co</a></p>
-  </div>
-</footer>
-
+<header><div class="wrap nav">
+  <button class="mark" aria-label="Charlotte's Garden logo"><img src="images/webp/logo.webp" alt=""></button>
+  <div><strong>Charlotte's Garden</strong><span>Garden Consultant</span></div>
+  <nav class="links"><a href="#story">Our Story</a><a href="#visit">Visit Us</a><a href="https://www.facebook.com/charlotte.west.3726" target="_blank" rel="noopener">Facebook</a></nav>
+</div></header>
 
 <style>
-.bee-fly{position:fixed;top:20%;left:-60px;font-size:28px;z-index:500;pointer-events:none;opacity:0}
-.bee-fly.active{animation:bee-path 9s linear forwards}
-@keyframes bee-path{
-  0%{left:-60px;top:22%;opacity:0;transform:rotate(0deg)}
-  8%{opacity:1}
-  25%{top:12%;transform:rotate(-8deg)}
-  50%{top:30%;transform:rotate(6deg)}
-  75%{top:16%;transform:rotate(-4deg)}
-  92%{opacity:1}
-  100%{left:110%;top:24%;opacity:0;transform:rotate(0deg)}
-}
-body.dusk{filter:brightness(0.88) saturate(1.08) hue-rotate(-6deg);transition:filter 1.2s ease}
-.luffa-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--aubergine-deep);color:var(--cream);padding:14px 24px;border-radius:6px;font-family:'Bodoni Moda',Georgia,serif;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,0.25);z-index:999;opacity:0;pointer-events:none;transition:opacity 0.35s,transform 0.35s}
-.luffa-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.brand-mark{cursor:pointer}
+.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;padding:0;background:url(images/webp/hero.webp) center 70%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,10,.85),rgba(20,14,10,.35) 55%,rgba(20,14,10,.05))}
+.hero .wrap{position:relative;width:100%;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,7vw,68px);color:#E8C74D;text-shadow:0 3px 14px #140e0a;margin-bottom:14px}
+.hero p{color:var(--cream);max-width:560px;font-size:19px;text-shadow:0 2px 8px #140e0a;margin-bottom:24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:3px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;border:2px solid var(--gold)}
 </style>
+<section class="hero"><div class="wrap">
+  <h1>Your garden, your way.</h1>
+  <p>I'll come to your home, test your soil, and share tips to help you set up the garden <em>you</em> want. Heirlooms are what I know best, and young gardeners are especially welcome.</p>
+  <a class="btn" href="#ask">Ask Charlotte</a>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fbf0d2;border-radius:10px;padding:26px;border-top:5px solid var(--wine);box-shadow:0 8px 22px rgba(43,36,32,.1)}
+.card h3{font-size:23px;margin-bottom:8px}
+</style>
+<section><div class="wrap">
+  <h2>How I can help</h2>
+  <div class="cards">
+    <div class="card"><h3>Garden Visit</h3><p>Tell me what you want to grow. We'll look at your space together and figure out where to start.</p></div>
+    <div class="card"><h3>Soil Testing</h3><p>Find out what your soil needs, explained in plain words.</p></div>
+    <div class="card"><h3>Through the Season</h3><p>Return visits as things grow, for questions, surprises and next steps.</p></div>
+  </div>
+</div></section>
+
+<style>
+.story{background:var(--warm)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.two img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.two p{margin-bottom:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="story" id="story"><div class="wrap two">
+  <img src="images/webp/PXL_20240809_014415628~2%202.webp" alt="Charlotte smiling among the rows in her garden">
+  <div>
+    <h2>Hi, I'm Charlotte.</h2>
+    <p>I grew up on a tomato farm in Arkansas. Here, I studied under Ray Ballard at Ballard's Nursery in Hurricane, whose family had farmed this region for generations.</p>
+    <p>I love this town and its people. If I can help you grow something of your own, I'd be glad to.</p>
+    <div class="john">
+      <h3>From her husband, John</h3>
+      <p>When Charlotte moved in with me, the first thing she did was build a garden, and she grew things I'd never even heard of. A luffa, for one. I didn't know those weren't sea sponges.</p>
+      <p>We moved to Hildale, fell in love with the town and the people, got married, and bought a home we painted yellow. Now we've got the property to grow to our heart's content, and we're building a greenhouse so we can do even more of it.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.john{border-left:4px solid var(--wine);padding-left:16px;margin-top:22px}
+.john h3{font-size:20px;margin-bottom:8px}
+.cards.flips{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px}
+.flip{perspective:1200px;height:320px;outline-offset:4px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip:hover .flip-inner,.flip:focus .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
+.front{display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.label{width:100%;padding:18px;background:rgba(20,14,10,.6);color:var(--gold)}
+.label small,.back small{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.label h3,.back h3{color:var(--gold);font-size:24px}
+.back{transform:rotateY(180deg);background:var(--deep);color:var(--cream);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.back small{color:var(--gold)}
+.all{display:flex;align-items:flex-end;height:320px;padding:20px;border-radius:10px;text-decoration:none;background:linear-gradient(135deg,var(--wine),#a05008);color:var(--cream)}
+.all small{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.all h3{color:var(--gold);font-size:26px}
+.note{margin-top:18px;font-size:14px;font-style:italic}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+</style>
+<section id="visit"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>She grows things you have never heard of.</h2>
+      <p>I still grow heirloom produce. The stand is open Saturdays at 10:00 AM in season, first come, first served.</p>
+      <p>340 East Johnson Ave, Colorado City, AZ 86021</p>
+    </div>
+    <img src="images/webp/30F8417F-AB15-459A-B4C9-D1B8B2559DC9.webp" alt="Heirloom tomatoes of many shapes and colors on a striped cloth">
+  </div>
+  <div class="cards flips">
+    <div class="flip" tabindex="0"><div class="flip-inner">
+      <div class="face front" style="background-image:url(images/webp/PXL_20240714_205840738~2.webp)"><div class="label"><small>Heirloom Tomato</small><h3>Cherokee Purple</h3></div></div>
+      <div class="face back"><h3>Cherokee Purple</h3><p>A deep, dusky, sweet-savory heirloom. Ask Charlotte when they're ready.</p><small>In season</small></div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-inner">
+      <div class="face front" style="background-image:url(images/webp/C93C56FD-8FA6-4D84-BB5F-6F393B6C6BB6.webp)"><div class="label"><small>From the Stand</small><h3>Fresh Produce</h3></div></div>
+      <div class="face back"><h3>Fresh Produce</h3><p>Whatever's ripe changes week to week. In season, come Saturday to see what's on the table.</p><small>Priced at the stand</small></div>
+    </div></div>
+    <div class="flip" tabindex="0"><div class="flip-inner">
+      <div class="face front" style="background-image:url(images/webp/PXL_20240828_014733573.webp)"><div class="label"><small>From the Garden</small><h3>Saving Seed</h3></div></div>
+      <div class="face back"><h3>Saving Seed</h3><p>Charlotte hand-selects and saves seed from the strongest plants each season, drought-tested and proven in this climate.</p><small>Making seed packets now</small></div>
+    </div></div>
+    <a class="all" href="images/gallery.html"><div><small>See It All</small><h3>Every Photo We've Got</h3></div></a>
+  </div>
+  <p class="note">Hover or tap a card to flip it.</p>
+</div></section>
+
+<style>
+.ask{background:var(--deep);color:var(--cream)}
+.ask h2{color:var(--cream)}
+.ask .btns{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 12px}
+.ask .out{background:none;color:var(--gold)}
+.ask a.plain{color:var(--gold)}
+footer{padding:30px 0;text-align:center;font-size:14px;color:var(--soft)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--wine);color:var(--cream);padding:14px 24px;border-radius:6px;white-space:nowrap;z-index:60}
+</style>
+<section class="ask" id="ask"><div class="wrap two">
+  <div>
+    <h2>Ask Charlotte</h2>
+    <p>Call or text to set up a visit, or just to ask a question.</p>
+    <div class="btns"><a class="btn" href="tel:+14352256868">Call</a><a class="btn out" href="sms:+14352256868">Text</a></div>
+    <p>(435) 225-6868</p>
+    <p><a class="plain" href="https://www.facebook.com/charlotte.west.3726" target="_blank" rel="noopener">Follow along on Facebook</a></p>
+  </div>
+  <img src="images/webp/PXL_20240731_023419924%202.webp" alt="Charlotte smelling a sunflower">
+</div></section>
+<style>
+.hive-area{padding:36px 8px 14px}
+.hive{position:relative;width:220px;height:200px}
+.hive svg{position:absolute;left:35px;top:35px;width:150px;height:160px;z-index:2}
+.orbit{position:absolute;left:110px;top:115px;width:0;height:0}
+.mini{position:absolute;left:-9px;top:-9px;width:18px;height:18px;font-size:15px;line-height:18px;pointer-events:none}
+.fly{position:fixed;left:0;top:0;width:64px;height:64px;border:0;background:none;font-size:34px;line-height:64px;z-index:50;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.net{position:fixed;left:0;top:0;width:110px;height:150px;z-index:60;pointer-events:none;transform-origin:45px 45px}
+.swarm{position:fixed;left:0;top:0;font-size:18px;z-index:55;pointer-events:none}
+</style>
+<div class="hive-area">
+  <div class="hive" id="hive" role="img" aria-label="Bee hive with 0 bees">
+    <svg viewBox="0 0 160 170" aria-hidden="true"><defs><radialGradient id="straw" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#f3cf73"/><stop offset=".55" stop-color="#cf9a36"/><stop offset="1" stop-color="#83531a"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3a"/><stop offset="1" stop-color="#553316"/></linearGradient></defs><ellipse cx="80" cy="162" rx="76" ry="6" fill="#000" opacity=".18"/><path d="M24 142h11v22H24zM125 142h11v22h-11z" fill="#4a2c12"/><path d="M74 21q-3-12 6-16q9 4 6 16z" fill="url(#straw)" stroke="#6b4412"/><path d="M58,30 C58,19 72,19 80,19 C88,19 102,19 102,30 C102,39 88,39 80,39 C72,39 58,39 58,30Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M62,27 Q80,31 98,27" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M63,33 Q80,38 97,33" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M66,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M72,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M78,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M84,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M90,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M96,22 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M44,42 C44,31 58,31 80,31 C102,31 116,31 116,42 C116,51 102,51 80,51 C58,51 44,51 44,42Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M48,39 Q80,43 112,39" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M49,45 Q80,50 111,45" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M57,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M67,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M76,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M86,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M96,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M105,34 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M33,54 C33,43 47,43 80,43 C113,43 127,43 127,54 C127,63 113,63 80,63 C47,63 33,63 33,54Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M37,51 Q80,55 123,51" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M38,57 Q80,62 122,57" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M40,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M53,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M65,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M78,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M91,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M103,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M116,46 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M25,66 C25,55 39,55 80,55 C121,55 135,55 135,66 C135,75 121,75 80,75 C39,75 25,75 25,66Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M29,63 Q80,67 131,63" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M30,69 Q80,74 130,69" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M41,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M56,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M71,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M86,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M101,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M116,58 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M19,78 C19,67 33,67 80,67 C127,67 141,67 141,78 C141,87 127,87 80,87 C33,87 19,87 19,78Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M23,75 Q80,79 137,75" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M24,81 Q80,86 136,81" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M29,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M45,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M62,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M78,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M94,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M111,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M127,70 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M15,90 C15,79 29,79 80,79 C131,79 145,79 145,90 C145,99 131,99 80,99 C29,99 15,99 15,90Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M19,87 Q80,91 141,87" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M20,93 Q80,98 140,93" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M33,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M51,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M68,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M86,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M104,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M121,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M139,82 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M12,102 C12,91 26,91 80,91 C134,91 148,91 148,102 C148,111 134,111 80,111 C26,111 12,111 12,102Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M16,99 Q80,103 144,99" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M17,105 Q80,110 143,105" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M23,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M41,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M60,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M78,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M96,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M115,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M133,94 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M12,114 C12,103 26,103 80,103 C134,103 148,103 148,114 C148,123 134,123 80,123 C26,123 12,123 12,114Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M16,111 Q80,115 144,111" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M17,117 Q80,122 143,117" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M31,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M49,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M68,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M86,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M104,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M123,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M141,106 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M16,126 C16,115 30,115 80,115 C130,115 144,115 144,126 C144,135 130,135 80,135 C30,135 16,135 16,126Z" fill="url(#straw)" stroke="#6b4412" stroke-width="1.2"/><path d="M20,123 Q80,127 140,123" fill="none" stroke="#f6dc92" stroke-width="1" opacity=".7" stroke-dasharray="11 3 6 2"/><path d="M21,129 Q80,134 139,129" fill="none" stroke="#8a5a1c" stroke-width=".8" opacity=".6" stroke-dasharray="7 4"/><path d="M26,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M43,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M61,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M78,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M95,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M113,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M130,118 q4,8 1,15" fill="none" stroke="#7a4e16" stroke-width="2" opacity=".75" stroke-linecap="round"/><path d="M64 135v-13c0-21 32-21 32 0v13z" fill="#2a1605" stroke="#c9953a" stroke-width="3"/><rect x="6" y="134" width="148" height="12" rx="3" fill="url(#wood)" stroke="#3f240d"/><path d="M14 139h44M70 142h52M104 138h40" stroke="#c59561" stroke-width=".8" opacity=".6"/></svg>
+    <div class="orbit" id="orbit" aria-hidden="true"></div>
+  </div>
+</div>
+<footer>Charlotte's Fresh Organic Produce &middot; Colorado City, AZ</footer>
+
 <script>
 (function(){
-  function spawnBee(){
-    var bee=document.createElement('div');
-    bee.className='bee-fly active';
-    bee.textContent='\u{1F41D}';
-    document.body.appendChild(bee);
-    setTimeout(function(){bee.remove();},9200);
-    scheduleBee();
+  var BEE='\u{1F41D}', hive=document.getElementById('hive'), orbit=document.getElementById('orbit');
+  var caught=0, home=[], swarming=false;
+  function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;document.body.appendChild(e);return e}
+  function nextBee(ms){setTimeout(bee,ms)}
+  function bee(){
+    var b=el('button','fly',BEE), start=performance.now(), done=false, x=-64, y=0;
+    b.type='button';b.setAttribute('aria-label','Catch the bee');
+    var base=innerHeight*(.2+Math.random()*.45);
+    function step(now){
+      if(done)return;
+      var t=(now-start)/10000;
+      if(t>=1){b.remove();nextBee(2000+Math.random()*4000);return}
+      x=-64+t*(innerWidth+64); y=base+Math.sin(t*14)*55;
+      b.style.transform='translate('+x+'px,'+y+'px)';
+      requestAnimationFrame(step);
+    }
+    function grab(e){
+      e.preventDefault(); if(done)return; done=true;
+      net(b,x,y);
+    }
+    b.addEventListener('pointerdown',grab);b.addEventListener('click',grab);
+    requestAnimationFrame(step);
   }
-  function scheduleBee(){
-    setTimeout(spawnBee,45000+Math.random()*45000);
+  function hivePoint(){var r=hive.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+115}}
+  function net(b,x,y){
+    var n=el('div','net','<svg viewBox="0 0 110 150" width="110" height="150"><line x1="66" y1="68" x2="102" y2="142" stroke="#7A4E16" stroke-width="8" stroke-linecap="round"/><path d="M12 45 Q20 100 45 100 Q72 98 78 45" fill="rgba(255,255,255,.45)" stroke="#fff" stroke-width="1.5"/><path d="M22 55L62 92M38 50L72 78M68 55L28 92M52 50L18 78" stroke="#fff" stroke-width="1"/><ellipse cx="45" cy="45" rx="34" ry="30" fill="rgba(255,255,255,.2)" stroke="#522521" stroke-width="5"/></svg>');
+    var cx=x+32, cy=y+32, at=function(px,py,r){return 'translate('+(px-45)+'px,'+(py-45)+'px) rotate('+r+'deg)'};
+    n.animate([{transform:at(cx-90,cy-70,-60),opacity:0},{transform:at(cx,cy,0),opacity:1}],{duration:220,easing:'ease-out',fill:'forwards'}).onfinish=function(){
+      var h=hivePoint(), o={duration:1100,easing:'ease-in-out',fill:'forwards'};
+      b.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)'},{transform:'translate('+(h.x-32)+'px,'+(h.y-32)+'px) scale(.45)'}],o);
+      n.animate([{transform:at(cx,cy,0),opacity:1},{transform:at(h.x,h.y,25),opacity:1,offset:.9},{transform:at(h.x,h.y,25),opacity:0}],o).onfinish=function(){
+        n.remove();b.remove();arrive();nextBee(1500+Math.random()*2500);
+      };
+    };
   }
-  scheduleBee();
-
-  var mark=document.querySelector('.brand-mark');
-  if(mark){
-    mark.addEventListener('click',function(){
-      document.body.classList.toggle('dusk');
+  function arrive(){
+    var m=document.createElement('span');m.className='mini';m.textContent=BEE;orbit.appendChild(m);home.push(m);
+    caught++;circle(m,caught);
+    hive.setAttribute('aria-label','Bee hive with '+home.length+' bees');
+    if(caught%10===0)swarm();
+  }
+  function circle(m,i){
+    var rx=68+(i%4)*9, ry=16+(i%3)*7, lift=((i*29)%70)-42, a=(i*137)%360, k=[];
+    for(var s=0;s<=48;s++){var d=(a+s*7.5)*Math.PI/180, far=Math.sin(d)<0;
+      k.push({transform:'translate('+Math.cos(d)*rx+'px,'+(lift+Math.sin(d)*ry)+'px) scale('+(1+Math.sin(d)*.18)+')',zIndex:far?1:3});}
+    m.animate(k,{duration:2800+(i%5)*350,iterations:Infinity});
+  }
+  function swarm(){
+    if(swarming)return; swarming=true;
+    var from=hivePoint(), out=home.slice(), live=out.length;
+    out.forEach(function(m){
+      m.style.visibility='hidden';
+      var f=el('span','swarm',BEE), k=[{transform:'translate('+from.x+'px,'+from.y+'px)'}];
+      for(var s=0;s<8;s++)k.push({transform:'translate('+Math.random()*(innerWidth-30)+'px,'+Math.random()*(innerHeight-30)+'px)'});
+      f.animate(k,{duration:5000,easing:'linear',fill:'forwards'}).onfinish=function(){
+        var h=hivePoint();
+        f.animate([k[8],{transform:'translate('+h.x+'px,'+h.y+'px)'}],{duration:900,easing:'ease-in',fill:'forwards'}).onfinish=function(){
+          f.remove();m.style.visibility='';if(--live===0)swarming=false;
+        };
+      };
     });
   }
-
-  var buffer='';
-  var toastTimer=null;
-  window.addEventListener('keydown',function(e){
-    if(e.key.length!==1) return;
-    buffer=(buffer+e.key).slice(-5).toLowerCase();
-    if(buffer==='luffa'){
-      var toast=document.querySelector('.luffa-toast');
-      if(!toast){
-        toast=document.createElement('div');
-        toast.className='luffa-toast';
-        toast.textContent='Still not a sea sponge.';
-        document.body.appendChild(toast);
-      }
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer=setTimeout(function(){toast.classList.remove('show');},3200);
-      buffer='';
-    }
-  });
+  nextBee(2500);
+  document.querySelector('.mark').addEventListener('click',function(){document.documentElement.classList.toggle('dusk')});
+  var buf='';
+  addEventListener('keydown',function(e){if(e.key.length!==1)return;buf=(buf+e.key).slice(-5).toLowerCase();if(buf!=='luffa')return;buf='';var t=document.createElement('div');t.className='toast';t.textContent='Still not a sea sponge.';document.body.appendChild(t);setTimeout(function(){t.remove()},3200)});
 })();
 </script>
 </body>

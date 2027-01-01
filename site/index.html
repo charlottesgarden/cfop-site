@@ -18,7 +18,10 @@ h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--deep);line-heigh
 h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 section{padding:64px 0}
-header{background:var(--cream);border-bottom:1px solid rgba(71,40,37,.15)}
+header{background:var(--cream);border-bottom:1px solid rgba(71,40,37,.15);position:sticky;top:0;z-index:40;transition:transform .3s ease}
+header.away{transform:translateY(-100%)}
+header:focus-within{transform:none}
+section[id]{scroll-margin-top:48px}
 .nav{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
 .mark{width:52px;height:52px;border:0;background:none;padding:0;cursor:pointer}
 .nav strong{display:block;font-family:var(--display);font-size:20px;color:var(--deep);line-height:1.1}
@@ -38,18 +41,40 @@ footer{position:relative}.credit{display:block;margin-top:18px;padding:0 max(16p
 </div></header>
 
 <style>
-.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;padding:0;background:url(images/webp/hero.webp) center 70%/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,10,.85),rgba(20,14,10,.35) 55%,rgba(20,14,10,.05))}
-.hero .wrap{position:relative;width:100%;padding-bottom:48px}
+.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;padding:0;background:#241a12;overflow:hidden;cursor:pointer}
+.slide{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,14,10,.82),rgba(20,14,10,.3) 50%,rgba(20,14,10,0) 85%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:48px}
 .hero h1{font-size:clamp(40px,7vw,68px);color:#E8C74D;text-shadow:0 3px 14px #140e0a;margin-bottom:14px}
 .hero p{color:var(--cream);max-width:560px;font-size:19px;text-shadow:0 2px 8px #140e0a;margin-bottom:24px}
 .btn{display:inline-block;padding:14px 28px;border-radius:3px;background:var(--gold);color:var(--deep);font-weight:700;text-decoration:none;border:2px solid var(--gold)}
 </style>
-<section class="hero"><div class="wrap">
+<section class="hero">
+  <div class="slide on" style="background-image:url(images/hero/arch.webp);background-position:center 8%"></div>
+  <div class="slide" data-bg="images/hero/sunset.webp" style="background-position:30% 55%"></div>
+  <div class="slide" data-bg="images/hero/sunflower.webp" style="background-position:80% 40%"></div>
+  <div class="wrap">
   <h1>Your garden, your way.</h1>
   <p>I'll come to your home, test your soil, and share tips to help you set up the garden <em>you</em> want. Heirlooms are what I know best, and young gardeners are especially welcome.</p>
   <a class="btn" href="#ask">Ask Charlotte</a>
 </div></section>
+<script>
+(function(){
+  var hero=document.querySelector('.hero'), slides=hero.querySelectorAll('.slide'), i=0, timer;
+  function load(n){var s=slides[n];if(s.dataset.bg){s.style.backgroundImage='url('+s.dataset.bg+')';delete s.dataset.bg}}
+  function next(){slides[i].classList.remove('on');i=(i+1)%slides.length;load(i);slides[i].classList.add('on');load((i+1)%slides.length);restart()}
+  function restart(){clearTimeout(timer);timer=setTimeout(next,20000)}
+  hero.addEventListener('click',function(e){if(!e.target.closest('a,button'))next()});
+  addEventListener('load',function(){load(1)});restart();
+  var head=document.querySelector('header'), last=0;
+  addEventListener('scroll',function(){
+    var y=Math.max(0,scrollY);
+    if(Math.abs(y-last)<8&&y>0)return;
+    head.classList.toggle('away',y>last&&y>head.offsetHeight);last=y;
+  },{passive:true});
+})();
+</script>
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}

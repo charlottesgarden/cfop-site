@@ -112,6 +112,35 @@ footer{position:relative}.credit{display:block;margin-top:18px;padding:0 max(16p
 </div></section>
 
 <style>
+.winter{padding:56px 0 64px;text-align:center}
+.winter-pic{position:relative;max-width:620px;margin:0 auto;border:10px solid #fffdf6;border-radius:6px;box-shadow:0 14px 34px rgba(43,36,32,.22);overflow:hidden}
+.winter-pic img{width:100%;height:auto}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(90,100,120,.45);pointer-events:none;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,0);top:-12px}50%{transform:translate(18px,0)}to{transform:translate(-6px,0);top:100%}}
+.hang{display:inline-block;position:relative;margin-top:-6px;padding-top:46px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.hang::before,.hang::after{content:"";position:absolute;top:0;width:3px;height:52px;background:#8a6a45}
+.hang::before{left:16%}.hang::after{right:16%}
+.sign{position:relative;padding:22px 34px 18px;border-radius:8px;background:repeating-linear-gradient(0deg,#fbf7ec 0 30px,#d9d0bd 30px 32px);border:2px solid #b7ab93;box-shadow:0 10px 20px rgba(43,36,32,.25)}
+.sign::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;height:18px;border-radius:12px;background:radial-gradient(circle at 10px 12px,#fff 11px,transparent 12px) 0 0/22px 18px repeat-x;filter:drop-shadow(0 2px 2px rgba(60,70,90,.3))}
+.sign h2{margin:0;font-size:clamp(26px,6vw,44px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#2b2522}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@media(prefers-reduced-motion:reduce){.hang{animation:none}.flake{display:none}}
+</style>
+<section class="winter" aria-label="Closed for the winter"><div class="wrap">
+  <div class="winter-pic" id="snow">
+    <img src="images/feature/winter-stand.webp" alt="Charlotte beside a snow critter at her snow-topped produce stand" loading="lazy">
+  </div>
+  <div class="hang"><div class="sign"><h2>Closed for the winter</h2></div></div>
+</div></section>
+<script>
+(function(){
+  var box=document.getElementById('snow');
+  for(var i=0;i<36;i++){var f=document.createElement('span'),s=3+Math.random()*5;f.className='flake';f.setAttribute('aria-hidden','true');
+    f.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+Math.random()*15+'s';box.appendChild(f)}
+})();
+</script>
+
+<style>
 .john{border-left:4px solid var(--wine);padding-left:16px;margin-top:22px}
 .john h3{font-size:20px;margin-bottom:8px}
 .cards.flips{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px}

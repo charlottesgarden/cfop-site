@@ -120,17 +120,29 @@ footer{position:relative}.credit{display:block;margin-top:18px;padding:0 max(16p
 .hang{display:inline-block;position:relative;margin-top:-6px;padding-top:46px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
 .hang::before,.hang::after{content:"";position:absolute;top:0;width:3px;height:52px;background:#8a6a45}
 .hang::before{left:16%}.hang::after{right:16%}
-.sign{position:relative;padding:22px 34px 18px;border-radius:8px;background:repeating-linear-gradient(0deg,#fbf7ec 0 30px,#d9d0bd 30px 32px);border:2px solid #b7ab93;box-shadow:0 10px 20px rgba(43,36,32,.25)}
+.sign{position:relative;padding:22px 34px 18px;border-radius:8px;background:repeating-linear-gradient(0deg,#fbf7ec 0 30px,#efe9db 30px 32px);border:2px solid #b7ab93;box-shadow:0 10px 20px rgba(43,36,32,.25)}
 .sign::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;height:18px;border-radius:12px;background:radial-gradient(circle at 10px 12px,#fff 11px,transparent 12px) 0 0/22px 18px repeat-x;filter:drop-shadow(0 2px 2px rgba(60,70,90,.3))}
-.sign h2{margin:0;font-size:clamp(26px,6vw,44px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#2b2522}
+.sign h2{margin:0 auto 8px;max-width:560px;font-size:clamp(23px,4.4vw,34px);font-weight:800;color:#2b2522}
+.sign p{max-width:560px;margin:0 auto;font-size:clamp(17px,2.6vw,21px);font-weight:600;color:var(--wine)}
+.hang{max-width:640px}
+.packet{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-top:34px;padding:0 26px 16px;min-width:230px;background:#fbf0d2;border:2px solid var(--wine);border-radius:6px;box-shadow:0 10px 22px rgba(43,36,32,.22);text-decoration:none;color:var(--deep);transition:transform .25s}
+.pk-top{align-self:stretch;margin:0 -26px 6px;padding:8px 0;background:var(--wine);border-bottom:3px dashed var(--gold);font-size:24px}
+.packet strong{font-family:var(--display);font-size:23px}
+.packet small{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.packet:hover,.packet:focus-visible{transform:rotate(-3deg) translateY(-3px)}
+.seeds i{position:absolute;bottom:4px;width:7px;height:11px;border-radius:50%;background:#8a5a2b;opacity:0}
+.seeds i:nth-child(1){left:18%}.seeds i:nth-child(2){left:34%;animation-delay:.18s!important}.seeds i:nth-child(3){left:50%;animation-delay:.06s!important}.seeds i:nth-child(4){left:65%;animation-delay:.26s!important}.seeds i:nth-child(5){left:81%;animation-delay:.12s!important}
+.packet:hover .seeds i,.packet:focus-visible .seeds i{animation:spill .8s ease-in infinite}
+@keyframes spill{0%{opacity:0;transform:translateY(0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translateY(34px) rotate(160deg)}}
 @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-@media(prefers-reduced-motion:reduce){.hang{animation:none}.flake{display:none}}
+@media(prefers-reduced-motion:reduce){.hang{animation:none}.flake,.seeds{display:none}.packet{transition:none}}
 </style>
-<section class="winter" aria-label="Closed for the winter"><div class="wrap">
+<section class="winter" aria-label="Preparing for spring"><div class="wrap">
   <div class="winter-pic" id="snow">
     <img src="images/feature/winter-stand.webp" alt="Charlotte beside a snow critter at her snow-topped produce stand" loading="lazy">
   </div>
-  <div class="hang"><div class="sign"><h2>Closed for the winter</h2></div></div>
+  <div class="hang"><div class="sign"><h2>Don't let the snow stop you from preparing for spring.</h2><p>Get your seeds and garden consultations from me.</p></div></div>
+  <div><a class="packet" href="#ask"><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pk-top" aria-hidden="true">&#127793;</span><strong>Let's get growing</strong><small>Contact Charlotte</small></a></div>
 </div></section>
 <script>
 (function(){
